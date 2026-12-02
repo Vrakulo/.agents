@@ -45,7 +45,13 @@ permissions:
     resource: grilling
     effect: allow
   - action: skill
+    resource: wayfinder
+    effect: allow
+  - action: skill
     resource: research
+    effect: allow
+  - action: skill
+    resource: prototype
     effect: allow
   - action: skill
     resource: tdd
