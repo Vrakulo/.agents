@@ -26,11 +26,39 @@
 
 ## 更新
 
+在没有特别说明的情况下，按子模块是否有发布决定更新目标：
+
+- **有发布**（`addyosmani-agent-skills`、`mattpocock-skills`、`phuryn-pm-skills`、
+  `wondelai-skills`）：更新到最后一个正式发布版本的 tag，跳过预发布 tag。不要用
+  `git submodule update --remote`，它会越过 tag 落到默认分支的最新 commit。
+- **无发布**（`cloudflare-skills`、`midscene-skills`）：更新到默认分支的最后一次
+  commit。
+
+有发布的子模块：
+
 ```bash
-git submodule update --init --recursive                    # 初始化/补齐
-git submodule update --remote vendor/<name>                # 更新到上游最新
+git submodule update --init --recursive
+git -C vendor/<name> fetch --tags
+git -C vendor/<name> tag --sort=-v:refname | head          # 确认最新的正式版本 tag
+git -C vendor/<name> checkout <tag>
 git diff --submodule=log vendor/<name>                     # 先 review SKILL.md 的变化
 git add vendor/<name>                                      # 提交新的 commit 指针
+```
+
+无发布的子模块：
+
+```bash
+git submodule update --init --recursive
+git submodule update --remote vendor/<name>                # 更新到默认分支最新 commit
+git diff --submodule=log vendor/<name>                     # 先 review SKILL.md 的变化
+git add vendor/<name>                                      # 提交新的 commit 指针
+```
+
+提交前核对实际指针：
+
+```bash
+git -C vendor/<name> describe --tags                       # 有发布时应输出对应的 tag
+git -C vendor/<name> rev-parse HEAD
 ```
 
 skill 是会被 agent 执行的指令，更新前先读 diff，再决定是否提交。
