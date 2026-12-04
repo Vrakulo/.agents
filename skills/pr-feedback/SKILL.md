@@ -1,15 +1,21 @@
 ---
 name: pr-feedback
-description: Process GitHub PR review comments through three checkpointed steps - fetch and analyze the feedback, fix and commit, then push. Use when the user wants to address reviewer comments on a GitHub PR, work through pending PR feedback, or respond to a code review left on GitHub.
+description: Process GitHub PR review comments and failing CI checks through three checkpointed steps - fetch and analyze the feedback, fix and commit, then push. Use when the user wants to address reviewer comments on a GitHub PR, work through pending PR feedback, respond to a code review left on GitHub, or find out why a PR's checks are red.
 ---
 
-Three-step workflow for acting on GitHub PR review comments, run with the `gh` CLI. Each step ends at a **checkpoint**: stop and get the user's explicit go-ahead before starting the next step. Never skip a checkpoint, even when a fix looks obvious or the user seems in a hurry.
+Three-step workflow for acting on GitHub PR review comments and CI results, run with the `gh` CLI. Each step ends at a **checkpoint**: stop and get the user's explicit go-ahead before starting the next step. Never skip a checkpoint, even when a fix looks obvious or the user seems in a hurry.
 
 ## 1. Fetch and analyze
 
 Identify the PR: if the current branch has one open, use it (`gh pr view --json number,url,headRefName`); otherwise ask the user for the PR number or URL.
 
-Fetch every piece of feedback, not just the most recent:
+Fetch every piece of feedback and every failing check. Start from the head commit the feedback applies to, so stale results from earlier pushes can be told apart:
+
+```
+gh pr view <pr> --json headRefOid,headRefName,statusCheckRollup
+```
+
+### Review comments
 
 - Inline review comments: `gh api repos/{owner}/{repo}/pulls/{pr}/comments --paginate`
 - Review summaries (approve / request changes / general remarks): `gh pr view <pr> --json reviews`
@@ -20,7 +26,31 @@ For each distinct comment, call one of:
 - **Needs a fix** — describe the concrete code change you'd make.
 - **No action needed** — state why (already addressed by a later commit, out of scope, a misreading of the code, a style opinion not worth chasing, etc.).
 
-Checkpoint: present the full comment list with your needs-fix/no-action call and proposed fix per item, then wait for the user to approve, adjust, or reject entries before touching any code. If there are no open comments to act on, report that and stop here.
+### CI results
+
+List the checks, then read the log of each failing one rather than inferring from its name:
+
+```
+gh pr checks <pr> --json name,state,bucket,link
+gh run view <run-id> --log-failed
+```
+
+A check still running is not a result. When any check carries the `pending` bucket, wait for it to settle before analyzing anything, so the summary reflects finished runs only:
+
+```
+gh pr checks <pr> --watch
+```
+
+Read the checks again after the watch returns, and restart it if a run was queued behind another.
+
+Find the run behind a failing check through its `link`, or, when the link is not a run, through `gh run list --branch <branch> --json databaseId,name,conclusion,headSha`, matching on `headSha`. Read the first failing assertion, compiler error, or task, not the last line of output.
+
+Call each failing check one of:
+
+- **Needs a fix** — quote the failing check and the log line, and name the code change that addresses the cause.
+- **No action needed** — flake or infrastructure failure: say which, and propose `gh run rerun <run-id> --failed`. Discard checks whose `headSha` predates the current head.
+
+Checkpoint: present the full comment list and the CI summary (each check's state, plus your needs-fix/no-action call with the supporting log line and proposed fix), then wait for the user to approve, adjust, or reject entries before touching any code. If every check passes on the current head and there are no comments to act on, report that and stop here.
 
 ## 2. Fix and commit
 
@@ -65,4 +95,6 @@ Then settle every comment from step 1's list, so each thread reflects what actua
 
   Leave this thread unresolved; that call belongs to the reviewer once they've read the explanation.
 
-Checkpoint: report the push result (branch, remote, commit SHAs), which threads you resolved, and which replies you posted explaining unaddressed comments, then confirm with the user that the PR is ready for re-review.
+A push restarts CI on the new head, so the step 1 CI analysis applies again to whatever it produces.
+
+Checkpoint: report the push result (branch, remote, commit SHAs), which threads you resolved, which replies you posted explaining unaddressed comments, and the state of the newly triggered checks (running at this point is normal), then confirm with the user that the PR is ready for re-review.

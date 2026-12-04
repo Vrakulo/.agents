@@ -1,10 +1,12 @@
-# Skill overrides
+> 本文档是对 AGENT 的行为约束。优先级高于 skills、低于用户提示词。
 
-When grilling, ask one question at a time.
+# Skill overrides
 
 When a skill puts `GLOSSARY.md` or `GLOSSARY-MAP.md` at the repo root, use `docs/` instead.
 
-- **handoff**: save the handoff document to `.scratch/handoff/`.
+When grilling, ask one question at a time.
+
+save the handoff document to `.scratch/handoff/`.
 
 # 草稿目录
 

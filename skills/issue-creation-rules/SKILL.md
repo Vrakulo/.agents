@@ -1,5 +1,5 @@
 ---
-name: pull-request-rules
+name: issue-creation-rules
 description: Handle GitHub Issue and Pull Request creation safely. Use when the user asks to open, create, file, or submit a GitHub issue or pull request, or when work is about to create one on the user's behalf.
 ---
 
