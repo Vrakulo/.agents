@@ -12,3 +12,10 @@
 4. **界面与日志**：
    - 显示在 UI 上的文字优先做国际化处理（提取为资源文件，使用 i18n key 而非硬编码字符串）。
    - 打印到控制台或日志中的内容优先使用英文。
+
+# PR 审查
+
+发布 PR 审查意见时，必须说明该意见的来源：
+
+- 人类提出的意见，标注为 `@<user.name>`（如 `@xezzon`）。
+- AGENT 提出的意见，标注为 `Powered by <Harness> with <Model>`（如 `Powered by OpenCode with deepseek-flash`）。
