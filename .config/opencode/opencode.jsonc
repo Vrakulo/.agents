@@ -15,7 +15,8 @@
         { "action": "skill", "resource": "code-review-and-quality", "effect": "allow" },
         { "action": "skill", "resource": "code-simplification", "effect": "allow" },
         { "action": "skill", "resource": "deprecation-and-migration", "effect": "allow" },
-        { "action": "skill", "resource": "security-audit", "effect": "allow" }
+        { "action": "skill", "resource": "security-audit", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
       ]
     },
     "assistant": {
@@ -59,7 +60,8 @@
         { "action": "skill", "resource": "computer-automation", "effect": "allow" },
         { "action": "skill", "resource": "vitest-midscene-e2e", "effect": "allow" },
         { "action": "playwright_*", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "npx -y @midscene/*", "effect": "allow" }
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
       ]
     },
     "mattpocock": {
@@ -99,7 +101,8 @@
         { "action": "skill", "resource": "clean-architecture", "effect": "allow" },
         { "action": "skill", "resource": "pragmatic-programmer", "effect": "allow" },
         { "action": "skill", "resource": "technical-documentation", "effect": "allow" },
-        { "action": "skill", "resource": "security-audit", "effect": "allow" }
+        { "action": "skill", "resource": "security-audit", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
       ]
     }
   },
