@@ -73,3 +73,8 @@ Stages, in order:
 - Retro after the session.
 
 Supporting work — reading legwork, human-only steps, and repository setup — is separate and only when the user asks.
+
+Overrides:
+
+- When a workflow would write `GLOSSARY.md` or `GLOSSARY-MAP.md` at the repo root, use `docs/` instead.
+- When interviewing the user about a plan or decision, ask one question at a time.
