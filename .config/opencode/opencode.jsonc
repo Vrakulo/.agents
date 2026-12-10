@@ -1,10 +1,108 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/.config/opencode/instructions/harness.md"
+  ],
   "agents": {
     "build": {
       "permissions": [
         { "action": "skill", "resource": "find-skills", "effect": "allow" },
         { "action": "skill", "resource": "writing-for-agents", "effect": "allow" }
+      ]
+    },
+    "addyosmani": {
+      "permissions": [
+        { "action": "skill", "resource": "code-review-and-quality", "effect": "allow" },
+        { "action": "skill", "resource": "code-simplification", "effect": "allow" },
+        { "action": "skill", "resource": "deprecation-and-migration", "effect": "allow" },
+        { "action": "skill", "resource": "security-audit", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "assistant": {
+      // assistant.md is not linked under ~/.config/opencode/agents yet.
+      "disabled": true,
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "ask" },
+        { "action": "dida365_*", "resource": "*", "effect": "allow" },
+        { "action": "homeassistant_*", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "cloudflare": {
+      "permissions": [
+        { "action": "cloudflare_*", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "cloudflare", "effect": "allow" },
+        { "action": "skill", "resource": "cf-cli", "effect": "allow" },
+        { "action": "skill", "resource": "wrangler", "effect": "allow" },
+        { "action": "skill", "resource": "cloudflare-one", "effect": "allow" },
+        { "action": "skill", "resource": "cloudflare-one-migrations", "effect": "allow" },
+        { "action": "skill", "resource": "cloudflare-email-service", "effect": "allow" },
+        { "action": "skill", "resource": "gateway-workers", "effect": "allow" },
+        { "action": "skill", "resource": "workers-best-practices", "effect": "allow" },
+        { "action": "skill", "resource": "workers-profiling", "effect": "allow" },
+        { "action": "skill", "resource": "web-perf", "effect": "allow" },
+        { "action": "skill", "resource": "turnstile-spin", "effect": "allow" },
+        { "action": "skill", "resource": "security-audit", "effect": "allow" },
+        { "action": "shell", "resource": "cf *", "effect": "allow" },
+        { "action": "shell", "resource": "npx wrangler *", "effect": "allow" },
+        { "action": "shell", "resource": "wrangler *", "effect": "allow" },
+        { "action": "shell", "resource": "cf *delete*", "effect": "ask" },
+        { "action": "shell", "resource": "cf *purge*", "effect": "ask" },
+        { "action": "shell", "resource": "cf *deploy*", "effect": "ask" },
+        { "action": "shell", "resource": "npx wrangler *deploy*", "effect": "ask" },
+        { "action": "shell", "resource": "wrangler *deploy*", "effect": "ask" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "device-pilot": {
+      "permissions": [
+        { "action": "skill", "resource": "browser-automation", "effect": "allow" },
+        { "action": "skill", "resource": "computer-automation", "effect": "allow" },
+        { "action": "skill", "resource": "vitest-midscene-e2e", "effect": "allow" },
+        { "action": "playwright_*", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "mattpocock": {
+      "permissions": [
+        { "action": "skill", "resource": "setup-matt-pocock-skills", "effect": "allow" },
+        { "action": "skill", "resource": "grill-with-docs", "effect": "allow" },
+        { "action": "skill", "resource": "to-spec", "effect": "allow" },
+        { "action": "skill", "resource": "to-tickets", "effect": "allow" },
+        { "action": "skill", "resource": "implement", "effect": "allow" },
+        { "action": "skill", "resource": "implement-spec", "effect": "allow" },
+        { "action": "skill", "resource": "code-review", "effect": "allow" },
+        { "action": "skill", "resource": "pr", "effect": "allow" },
+        { "action": "skill", "resource": "wizard", "effect": "allow" },
+        { "action": "skill", "resource": "retro", "effect": "allow" },
+        { "action": "skill", "resource": "writing-for-agents", "effect": "allow" },
+        { "action": "skill", "resource": "codebase-design", "effect": "allow" },
+        { "action": "skill", "resource": "domain-modeling", "effect": "allow" },
+        { "action": "skill", "resource": "grilling", "effect": "allow" },
+        { "action": "skill", "resource": "wayfinder", "effect": "allow" },
+        { "action": "skill", "resource": "research", "effect": "allow" },
+        { "action": "skill", "resource": "prototype", "effect": "allow" },
+        { "action": "skill", "resource": "tdd", "effect": "allow" },
+        { "action": "skill", "resource": "security-audit", "effect": "allow" }
+      ]
+    },
+    "phuryn": {
+      "permissions": [
+        { "action": "skill", "resource": "brainstorm-ideas-existing", "effect": "allow" }
+      ]
+    },
+    "wondelai-code": {
+      "permissions": [
+        { "action": "skill", "resource": "working-with-legacy-code", "effect": "allow" },
+        { "action": "skill", "resource": "clean-code", "effect": "allow" },
+        { "action": "skill", "resource": "refactoring-patterns", "effect": "allow" },
+        { "action": "skill", "resource": "software-design-philosophy", "effect": "allow" },
+        { "action": "skill", "resource": "clean-architecture", "effect": "allow" },
+        { "action": "skill", "resource": "pragmatic-programmer", "effect": "allow" },
+        { "action": "skill", "resource": "technical-documentation", "effect": "allow" },
+        { "action": "skill", "resource": "security-audit", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
       ]
     }
   },
