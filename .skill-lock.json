@@ -48,6 +48,17 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-22T06:45:47.753Z",
       "updatedAt": "2026-11-22T06:45:47.753Z"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "pluginName": "example-skills",
+      "installedAt": "2026-12-11T03:14:13.698Z",
+      "updatedAt": "2026-12-11T03:14:13.698Z"
     }
   },
   "dismissed": {
