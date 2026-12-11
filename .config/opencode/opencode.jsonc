@@ -89,7 +89,8 @@
     },
     "phuryn": {
       "permissions": [
-        { "action": "skill", "resource": "brainstorm-ideas-existing", "effect": "allow" }
+        { "action": "skill", "resource": "brainstorm-ideas-existing", "effect": "allow" },
+        { "action": "skill", "resource": "frontend-design", "effect": "allow" }
       ]
     },
     "wondelai-code": {
