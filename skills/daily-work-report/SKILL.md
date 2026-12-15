@@ -97,12 +97,13 @@ lark-cli vc +search --start <YYYY-MM-DD> --end <YYYY-MM-DD> --format json --as u
 - 用户自己作者的 PR 在"提交"里算一次，不要再在"审查过的 PR"里重复；同一个 PR 在多个提交里出现，也只算一条事项。
 - 同一场会议如果在结果里出现多条记录（比如组织者视角和参与者视角），按 `meeting_id` 去重，只算一次时长。
 - 同一天对同一个 issue 有多次状态更新（比如多次 commit 或多次评论），合并成一条描述，用时按整体工作时长估算，不要按更新次数重复计时。
+- 属于同一个父任务的多个子 issue，合并成**一条**汇报：方括号写父任务的 identifier，描述把当天各子任务的产出概括进去，用时为各子任务用时之和。核实父子关系用 `multica issue get <id> --output json` 查看 `parent_issue_id`，再反查该 id 对应的父 issue identifier；父任务本身当天也有更新时同样并入这一条。不要为每个子 issue 各写一行。
 
 ## 第四步：归类到 `[issue-id 或 项目名称]`
 
 方括号里写的是**项目名称或 issue-id，不是会议标题、commit message 或 issue 标题**。判断顺序：
 
-1. 如果这项工作对应一个具体的 Multica issue，直接用它的 identifier（如 `GGB-431`）。
+1. 如果这项工作对应一个具体的 Multica issue，直接用它的 identifier（如 `GGB-431`）；若该 issue 是某个父任务的子任务，则用父任务的 identifier（见第三步「同一个父任务」规则）。
 2. 如果没有具体 issue，但能确定所属项目（会议标题、commit 所在仓库、issue 的 `project_id` 都能提供线索），查 `multica project list --output json`（**按所在工作区分别查**，项目列表不跨工作区，需要先 `multica workspace switch`）拿到项目名称列表，用关键词/仓库名匹配到正确的项目名。同一件事优先用能查到的最具体项目，而不是笼统地写会议主题。
 3. 如果既没有 issue 也确认不了项目归属（比如纯粹的对外沟通会议、探索性讨论），才退而用一个概括性的主题词，并在描述里如实说明这是临时归类，不要杜撰一个听起来像项目名但其实不存在的名字。
 
