@@ -90,7 +90,9 @@
     "phuryn": {
       "permissions": [
         { "action": "skill", "resource": "brainstorm-ideas-existing", "effect": "allow" },
-        { "action": "skill", "resource": "frontend-design", "effect": "allow" }
+        { "action": "skill", "resource": "frontend-design", "effect": "allow" },
+        { "action": "skill", "resource": "prototype", "effect": "allow" },
+        { "action": "skill", "resource": "ux-heuristics", "effect": "allow" }
       ]
     },
     "wondelai-code": {

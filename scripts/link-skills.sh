@@ -27,6 +27,7 @@ ln -sfn "$REPO/vendor/mattpocock-skills/skills/productivity/grilling" "$A/grilli
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/implement" "$A/implement"
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/implement-spec" "$A/implement-spec"
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/pr" "$A/pr"
+ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/prototype" "$A/prototype"
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/setup-matt-pocock-skills" "$A/setup-matt-pocock-skills"
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/tdd" "$A/tdd"
 ln -sfn "$REPO/vendor/mattpocock-skills/skills/engineering/to-spec" "$A/to-spec"
@@ -44,6 +45,7 @@ ln -sfn "$REPO/vendor/wondelai-skills/pragmatic-programmer" "$A/pragmatic-progra
 ln -sfn "$REPO/vendor/wondelai-skills/refactoring-patterns" "$A/refactoring-patterns"
 ln -sfn "$REPO/vendor/wondelai-skills/software-design-philosophy" "$A/software-design-philosophy"
 ln -sfn "$REPO/vendor/wondelai-skills/technical-documentation" "$A/technical-documentation"
+ln -sfn "$REPO/vendor/wondelai-skills/ux-heuristics" "$A/ux-heuristics"
 ln -sfn "$REPO/vendor/wondelai-skills/working-with-legacy-code" "$A/working-with-legacy-code"
 
 # phuryn/pm-skills
