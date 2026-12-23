@@ -15,10 +15,11 @@
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
       "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "ccbc33ed119b28c3ef7b44a7e2081ab191ad63af",
+      "skillFolderHash": "bf3bd9717224b862e74f370be9d34b163c6e3d67",
       "installedAt": "2026-10-09T11:06:23.960Z",
-      "updatedAt": "2026-10-09T11:06:23.960Z"
+      "updatedAt": "2026-12-23T00:34:48.808Z"
     },
     "karpathy-guidelines": {
       "source": "multica-ai/andrej-karpathy-skills",
